@@ -1,6 +1,6 @@
 #include <LiquidCrystal.h>
 LiquidCrystal lcd(A0, A1, A2, A3, A4, A5);   // RS, E, D4, D5, D6, D7
-// Ligação do LCD: RS = A0, E = A1, D4 = A2, D5 = A3, D6 = A4, D7 = A5
+// Ligacao do LCD: RS = A0, E = A1, D4 = A2, D5 = A3, D6 = A4, D7 = A5
 
 // ================= PINOS =================
 // LEDs que representam as cargas
@@ -15,7 +15,7 @@ const int chave2 = 7;
 const int chave3 = 8;
 const int chave4 = 9;
 
-// Chaves que programam a potência máxima (bit 0, bit 1 e bit 2)
+// Chaves que programam a potencia maxima (bit 0, bit 1 e bit 2)
 const int potBit0 = 10;
 const int potBit1 = 11;
 const int potBit2 = 12;
@@ -23,20 +23,20 @@ const int potBit2 = 12;
 // Sinal sonoro
 const int buzzer = 13;
 
-// ================= PARÂMETROS DAS CARGAS =================
-const int P1 = 100;   // potência da carga 1 em W 
-const int P2 = 200;   // potência da carga 2 em W 
-const int P3 = 300;   // potência da carga 3 em W
-const int P4 = 400;   // potência da carga 4 em W 
+// ================= PARAMETROS DAS CARGAS =================
+const int P1 = 100;   // potencia da carga 1 em W 
+const int P2 = 200;   // potencia da carga 2 em W 
+const int P3 = 300;   // potencia da carga 3 em W
+const int P4 = 400;   // potencia da carga 4 em W 
 
-const int TEMPO_ENTRE_ACIONAMENTOS = 1000;  // ms entre ligar uma carga e a próxima
-const int PERIODO_LCD = 200;                // ms entre atualizações do LCD
+const int TEMPO_ENTRE_ACIONAMENTOS = 1000;  // ms entre ligar uma carga e a proxima
+const int PERIODO_LCD = 200;                // ms entre atualizacoes do LCD
 
-// ================= VARIÁVEIS DE ESTADO =================
+// ================= VARIAVEIS DE ESTADO =================
 int ligada1 = 0, ligada2 = 0, ligada3 = 0, ligada4 = 0;
 // 1 = LED aceso, 0 = LED apagado
 
-int negadaAnt1 = 0, int negadaAnt2 = 0, int negadaAnt3 = 0, int negadaAnt4 = 0;
+int negadaAnt1 = 0, negadaAnt2 = 0, negadaAnt3 = 0, negadaAnt4 = 0;
 // guarda se a carga estava negada no ciclo anterior
 
 unsigned long tUltimoAcionamento = 0;  // millis() precisa de unsigned long (int estoura em ~32 s)
@@ -59,7 +59,7 @@ void setup() {
 
   pinMode(buzzer, OUTPUT);
 
-  lcd.begin(16, 2);                  // LCD com 16 colunas e 2 linhas
+  lcd.begin(16, 2);
   lcd.clear();
   lcd.print("Gerenc. Cargas");
   delay(1500);
@@ -67,19 +67,19 @@ void setup() {
 }
 
 void loop() {
-  //Identificar as cargas solicitadas pelo usuário (chave fechada = LOW)
+  //Identificar as cargas solicitadas pelo usuario (chave fechada = LOW)
   int chaveUmAcionada = (digitalRead(chave1) == LOW);
   int chaveDoisAcionada = (digitalRead(chave2) == LOW);
   int chaveTresAcionada = (digitalRead(chave3) == LOW);
   int chaveQuatroAcionada = (digitalRead(chave4) == LOW);
 
-  //Ler a potência máxima programada nas 3 chaves
+  //Ler a potencia maxima programada nas 3 chaves
   int potMax = lerPotenciaMaxima();
   
   int permitida1 = 0, permitida2 = 0, permitida3 = 0, permitida4 = 0;
   int negada1 = 0, negada2 = 0, negada3 = 0, negada4 = 0;
-  int soma = 0;        // potência acumulada das cargas permitidas
-  int estourou = 0;    // 1 = alguma carga já não coube no limite
+  int soma = 0;        // potencia acumulada das cargas permitidas
+  int estourou = 0;    // 1 = alguma carga ja nao coube no limite
 
   if (chaveUmAcionada == 1) {
     if (estourou == 0 && (soma + P1) <= potMax) {
@@ -121,7 +121,7 @@ void loop() {
     }
   }
 
-  //Situação para o display
+  //Situacao para o display
   //0 = OK | 1 = sobrecarga (carga impedida de ligar) | 2 = desligamento por prioridade
   int status = 0;
 
@@ -134,10 +134,10 @@ void loop() {
     status = 2;
   }
 
-  //Sinal sonoro: toca quando uma solicitação passa a NÃO poder ser atendida
+  //Sinal sonoro: toca quando uma solicitao passa a NAO poder ser atendida
   if ((negada1 == 1 && negadaAnt1 == 0) || (negada2 == 1 && negadaAnt2 == 0) ||
       (negada3 == 1 && negadaAnt3 == 0) || (negada4 == 1 && negadaAnt4 == 0)) {
-    tone(buzzer, 1500, 300);         // 1500 Hz durante 300 ms (não trava o programa)
+    tone(buzzer, 1500, 300);         // 1500 Hz durante 300 ms (nao trava o programa)
   }
 
   negadaAnt1 = negada1;
@@ -145,7 +145,7 @@ void loop() {
   negadaAnt3 = negada3;
   negadaAnt4 = negada4;
 
-  //Desligar imediatamente toda carga que não é mais permitida
+  //Desligar imediatamente toda carga que nao eh mais permitida
   if (ligada1 == 1 && permitida1 == 0) {
     ligada1 = 0;
     digitalWrite(led1, LOW);
@@ -166,8 +166,8 @@ void loop() {
     digitalWrite(led4, LOW);
   }
 
-  //Ligar as cargas permitidas, UMA por vez, respeitando a temporização.
-  //A de maior prioridade é ligada primeiro.
+  //Ligar as cargas permitidas, UMA por vez, respeitando a temporizacao.
+  //A de maior prioridade eh ligada primeiro.
   if (millis() - tUltimoAcionamento >= TEMPO_ENTRE_ACIONAMENTOS) {
     if (permitida1 == 1 && ligada1 == 0) {
       ligada1 = 1;
@@ -188,7 +188,7 @@ void loop() {
     }
   }
 
-  //Calcular a potência realmente em uso e a quantidade de cargas ligadas
+  //Calcular a potencia realmente em uso e a quantidade de cargas ligadas
   int potUsada = 0;
   int qtd = 0;
   if (ligada1 == 1) { potUsada = potUsada + P1; qtd++; }
@@ -200,7 +200,7 @@ void loop() {
   if (millis() - tLcd >= PERIODO_LCD) {
     tLcd = millis();
 
-    // Linha 0: potência máxima e potência usada
+    // Linha 0: potencia maxima e potencia usada
     lcd.setCursor(0, 0);
     lcd.print("Pm:");
     imprimir3(potMax);
@@ -208,7 +208,7 @@ void loop() {
     imprimir3(potUsada);
     lcd.print("W ");
 
-    // Linha 1: quantidade de cargas e situação (textos com 11 caracteres para limpar sobra)
+    // Linha 1: quantidade de cargas e situacao (textos com 11 caracteres para limpar sobra)
     lcd.setCursor(0, 1);
     lcd.print("Cg:");
     lcd.print(qtd);
@@ -223,8 +223,8 @@ void loop() {
   }
 }
 
-// Lê as 3 chaves e devolve a potência máxima em W:
-// código 000 = 200 W, 001 = 300 W, ... 111 = 900 W
+// Le as 3 chaves e devolve a potencia maxima em W:
+// codigo 000 = 200 W, 001 = 300 W, ... 111 = 900 W
 int lerPotenciaMaxima() {
 
   int codigo = 0;
@@ -244,7 +244,7 @@ int lerPotenciaMaxima() {
   return 200 + 100 * codigo;
 }
 
-// Imprime um número com 3 posições (completa com espaços à esquerda)
+// Imprime um numero com 3 posicoes (completa com espacos a esquerda)
 void imprimir3(int valor) {
   if (valor < 100) {
     lcd.print(" ");
