@@ -82,12 +82,21 @@ void loop() {
   int negada1 = 0, negada2 = 0, negada3 = 0, negada4 = 0;//potencia invalida
   int soma = 0;//potencia acumulada das cargas permitidas
 
-  if (chaveUmAcionada == 1) {
-    if ((soma + P1) <= potMax) {
-      permitida1 = 1;
-      soma = soma + P1;
+  if (chaveQuatroAcionada == 1) {
+    if ((soma + P4) <= potMax) {
+      permitida4 = 1;
+      soma = soma + P4;
     } else {
-      negada1 = 1;
+      negada4 = 1;
+    }
+  }
+
+    if (chaveTresAcionada == 1) {
+    if ((soma + P3) <= potMax) {
+      permitida3 = 1;
+      soma = soma + P3;
+    } else {
+      negada3 = 1;
     }
   }
 
@@ -100,21 +109,12 @@ void loop() {
     }
   }
 
-  if (chaveTresAcionada == 1) {
-    if ((soma + P3) <= potMax) {
-      permitida3 = 1;
-      soma = soma + P3;
+  if (chaveUmAcionada == 1) {
+    if ((soma + P1) <= potMax) {
+      permitida1 = 1;
+      soma = soma + P1;
     } else {
-      negada3 = 1;
-    }
-  }
-
-  if (chaveQuatroAcionada == 1) {
-    if ((soma + P4) <= potMax) {
-      permitida4 = 1;
-      soma = soma + P4;
-    } else {
-      negada4 = 1;
+      negada1 = 1;
     }
   }
 
