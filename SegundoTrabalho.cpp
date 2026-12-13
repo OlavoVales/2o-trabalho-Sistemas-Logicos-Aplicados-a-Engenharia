@@ -125,9 +125,10 @@ void loop() {
     status = 1;
   }
 
-  if ((negada1 == 1 && ligada1 == 1) || (negada2 == 1 && ligada2 == 1) ||
-      (negada3 == 1 && ligada3 == 1) || (negada4 == 1 && ligada4 == 1)) {
-    status = 2; 
+  if (soma > 0 &&
+      ((negada1 == 1 && ligada1 == 1) || (negada2 == 1 && ligada2 == 1) ||
+      (negada3 == 1 && ligada3 == 1) || (negada4 == 1 && ligada4 == 1))) {
+    status = 2;
   }
 
   if (status == 0) {
